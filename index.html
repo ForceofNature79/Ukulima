@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ukulima Network — Kenya's #1 AgriTech Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --deep-green: #2E7D32;
+  --light-green: #81C784;
+  --brown: #5D4037;
+  --gold: #F9A825;
+  --bg: #FAFAFA;
+  --dark: #212121;
+  --card-bg: #FFFFFF;
+  --muted: #757575;
+  --border: #E8E8E8;
+  --premium-gold: #FFB300;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.5; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px; display: flex; align-items: center;
+  justify-content: space-between; height: 64px; gap: 12px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+.nav-logo-icon { width: 36px; height: 36px; background: var(--deep-green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--deep-green); }
+.nav-links { display: flex; gap: 4px; overflow-x: auto; }
+.nav-link {
+  padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  cursor: pointer; border: none; background: transparent; color: var(--dark);
+  transition: all 0.2s; white-space: nowrap; font-family: 'Outfit', sans-serif;
+}
+.nav-link:hover { background: #f0f7f0; color: var(--deep-green); }
+.nav-link.active { background: var(--deep-green); color: white; }
+.nav-cta {
+  background: var(--gold); color: var(--dark);
+  padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-family: 'Outfit', sans-serif; flex-shrink: 0;
+}
+.nav-cta:hover { background: #e6971f; transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+.hamburger span { width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 999;
+  background: white; border-bottom: 1px solid var(--border);
+  flex-direction: column; padding: 12px 16px; gap: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.mobile-menu.open { display: flex; }
+.mobile-nav-link {
+  padding: 12px 16px; border-radius: 10px; font-size: 15px; font-weight: 500;
+  cursor: pointer; border: none; background: transparent; color: var(--dark);
+  text-align: left; font-family: 'Outfit', sans-serif; transition: all 0.2s;
+}
+.mobile-nav-link:hover, .mobile-nav-link.active { background: #f0f7f0; color: var(--deep-green); }
+.mobile-nav-link.active { background: var(--deep-green); color: white; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 90vh;
+  background: linear-gradient(135deg, #1a4e1f 0%, #2E7D32 40%, #1b5e20 70%, #33691e 100%);
+  position: relative; overflow: hidden; display: flex; align-items: center;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; }
+.hero-orb-1 { width: 500px; height: 500px; background: var(--gold); top: -100px; right: -100px; }
+.hero-orb-2 { width: 300px; height: 300px; background: var(--light-green); bottom: -50px; left: 20%; }
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 80px 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(249,168,37,0.2); border: 1px solid rgba(249,168,37,0.4);
+  color: var(--gold); padding: 6px 16px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; margin-bottom: 24px;
+}
+.hero-title { font-size: clamp(36px, 5vw, 68px); font-weight: 900; color: white; line-height: 1.05; margin-bottom: 20px; }
+.hero-title span { color: var(--gold); }
+.hero-sub { color: rgba(255,255,255,0.8); font-size: clamp(15px,2vw,18px); line-height: 1.7; margin-bottom: 20px; }
+.hero-swahili { color: rgba(255,255,255,0.5); font-size: 14px; font-style: italic; margin-bottom: 36px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: 'Playfair Display', serif; font-size: clamp(24px,3vw,36px); font-weight: 900; color: var(--gold); }
+.hero-stat-label { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 4px; }
+.hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hero-card {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 20px;
+  padding: 20px; animation: floatCard 3s ease-in-out infinite alternate;
+}
+.hero-card:nth-child(2) { animation-delay: 0.5s; margin-top: 24px; }
+.hero-card:nth-child(3) { animation-delay: 1s; }
+.hero-card:nth-child(4) { animation-delay: 1.5s; margin-top: 24px; }
+@keyframes floatCard { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.hero-card-icon { font-size: 32px; margin-bottom: 8px; }
+.hero-card-title { color: white; font-weight: 600; font-size: 14px; }
+.hero-card-sub { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 4px; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--gold); color: var(--dark);
+  padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-primary:hover { background: #e6971f; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,168,37,0.4); }
+.btn-outline {
+  background: transparent; color: white;
+  padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 14px;
+  border: 2px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+.btn-sm {
+  padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-green { background: var(--deep-green); color: white; }
+.btn-green:hover { background: #1b5e20; }
+.btn-wa { background: #25D366; color: white; }
+.btn-wa:hover { background: #1da851; }
+.btn-ghost { background: transparent; color: var(--deep-green); border: 1.5px solid var(--deep-green); }
+.btn-ghost:hover { background: #f0f7f0; }
+.btn-buy {
+  flex: 1; background: var(--deep-green); color: white;
+  padding: 9px; border-radius: 8px; font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-buy:hover { background: #1b5e20; }
+.btn-negotiate {
+  background: #fff8e1; color: #e65100;
+  padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 12px;
+  border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+.btn-book {
+  background: var(--deep-green); color: white;
+  padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-book:hover { background: #1b5e20; }
+.btn-emergency {
+  background: #ffebee; color: #c62828;
+  padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 12px;
+  border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+
+/* ── SECTION ── */
+.section { max-width: 1200px; margin: 0 auto; padding: 72px 20px; }
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-eyebrow {
+  display: inline-block;
+  color: var(--deep-green); font-weight: 700; font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title { font-size: clamp(28px, 4vw, 48px); color: var(--dark); margin-bottom: 16px; }
+.section-sub { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+/* ── GRIDS ── */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+/* ── FARMER CARD ── */
+.farmer-card {
+  background: white; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;
+}
+.farmer-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+.farmer-card-header {
+  background: linear-gradient(135deg, var(--deep-green), #1b5e20);
+  padding: 24px 20px; position: relative;
+}
+.farmer-tier-badge {
+  position: absolute; top: 14px; right: 14px;
+  padding: 4px 10px; border-radius: 100px; font-size: 10px; font-weight: 700;
+}
+.tier-premium { background: var(--gold); color: #333; }
+.tier-verified { background: var(--light-green); color: #1a4e1f; }
+.tier-basic { background: rgba(255,255,255,0.2); color: white; }
+.farmer-avatar { font-size: 48px; margin-bottom: 10px; }
+.farmer-name { color: white; font-size: 16px; font-weight: 700; }
+.farmer-farm { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 2px; }
+.farmer-card-body { padding: 18px 20px; }
+.farmer-location { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+.farmer-products { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.product-tag {
+  background: #f0f7f0; color: var(--deep-green);
+  padding: 3px 9px; border-radius: 100px; font-size: 11px; font-weight: 500;
+}
+.farmer-meta { display: flex; justify-content: space-between; align-items: center; }
+.farmer-rating { display: flex; align-items: center; gap: 4px; color: var(--gold); font-weight: 700; font-size: 13px; }
+.farmer-actions { display: flex; gap: 7px; margin-top: 14px; flex-wrap: wrap; }
+
+/* ── PRODUCT CARD ── */
+.product-card {
+  background: white; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+.product-image {
+  height: 130px; background: linear-gradient(135deg, #f0f7f0, #e8f5e9);
+  display: flex; align-items: center; justify-content: center; font-size: 52px;
+  position: relative;
+}
+.product-category {
+  position: absolute; bottom: 8px; left: 8px;
+  background: white; padding: 3px 9px; border-radius: 100px;
+  font-size: 10px; font-weight: 600; color: var(--deep-green);
+}
+.product-body { padding: 14px; }
+.product-name { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 5px; line-height: 1.4; }
+.product-farmer { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.product-price { font-size: 20px; font-weight: 800; color: var(--deep-green); font-family: 'Playfair Display', serif; }
+.product-unit { font-size: 11px; color: var(--muted); font-weight: 400; font-family: 'Outfit', sans-serif; }
+.product-stock { font-size: 11px; color: #ff7043; font-weight: 500; }
+.product-actions { display: flex; gap: 7px; margin-top: 12px; }
+
+/* ── EXPERT CARD ── */
+.expert-card {
+  background: white; border-radius: 20px; padding: 24px;
+  border: 1px solid var(--border); display: flex; gap: 18px; transition: all 0.3s;
+}
+.expert-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.expert-avatar { font-size: 48px; flex-shrink: 0; }
+.expert-info { flex: 1; }
+.expert-name { font-size: 17px; font-weight: 700; color: var(--dark); }
+.expert-specialty { color: var(--deep-green); font-weight: 600; font-size: 13px; margin-top: 2px; }
+.expert-area { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.expert-meta { display: flex; gap: 14px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.expert-location { color: var(--muted); font-size: 12px; }
+.expert-fee { font-weight: 700; color: var(--dark); font-size: 14px; }
+.expert-available {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 100px;
+}
+.available-yes { background: #e8f5e9; color: var(--deep-green); }
+.available-no { background: #fce4ec; color: #c62828; }
+.expert-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+/* ── PREMIUM PLANS ── */
+.premium-section { background: linear-gradient(180deg, #fff8e1 0%, #fffde7 100%); padding: 72px 0; }
+.premium-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plan-card {
+  background: white; border-radius: 24px; padding: 32px 28px;
+  border: 2px solid var(--border); position: relative; transition: all 0.3s;
+}
+.plan-card:hover { transform: translateY(-8px); }
+.plan-card.featured { border-color: var(--gold); box-shadow: 0 20px 60px rgba(249,168,37,0.2); transform: scale(1.04); }
+.plan-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--dark); padding: 6px 20px;
+  border-radius: 100px; font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.plan-icon { font-size: 36px; margin-bottom: 16px; }
+.plan-name { font-size: 20px; font-weight: 900; color: var(--dark); margin-bottom: 8px; }
+.plan-price { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; color: var(--deep-green); }
+.plan-price-sub { font-size: 15px; color: var(--muted); font-family: 'Outfit', sans-serif; font-weight: 400; }
+.plan-features { list-style: none; margin: 22px 0; display: flex; flex-direction: column; gap: 10px; }
+.plan-feature { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--dark); }
+.plan-feature-check { color: var(--deep-green); font-size: 15px; flex-shrink: 0; }
+.btn-plan {
+  width: 100%; padding: 13px; border-radius: 12px; font-weight: 700;
+  font-size: 14px; border: none; cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.btn-plan-primary { background: var(--deep-green); color: white; }
+.btn-plan-primary:hover { background: #1b5e20; }
+.btn-plan-gold { background: var(--gold); color: var(--dark); }
+.btn-plan-gold:hover { background: #e6971f; }
+.btn-plan-ghost { background: transparent; color: var(--deep-green); border: 2px solid var(--deep-green); }
+.btn-plan-ghost:hover { background: #f0f7f0; }
+
+/* ── BLOG ── */
+.blog-card {
+  background: white; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.09); }
+.blog-card-top {
+  padding: 24px;
+  background: linear-gradient(135deg, #f8fdf8, #e8f5e9);
+  font-size: 44px;
+}
+.blog-category {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700;
+  margin-bottom: 10px; background: var(--deep-green); color: white;
+}
+.blog-title { font-size: 16px; font-weight: 700; color: var(--dark); line-height: 1.4; margin-bottom: 8px; }
+.blog-excerpt { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.blog-meta {
+  padding: 14px 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: auto;
+}
+.blog-author { font-size: 12px; font-weight: 600; color: var(--dark); }
+.blog-date { font-size: 11px; color: var(--muted); }
+
+/* ── MAP SECTION ── */
+.map-section { background: #1a1a1a; padding: 72px 0; }
+.map-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.map-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+.map-viz {
+  background: #0d2b0f; border-radius: 24px; padding: 28px;
+  border: 1px solid #2E7D32; min-height: 380px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.county-dots { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.county-dot {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: rgba(46,125,50,0.2); border-radius: 10px; border: 1px solid rgba(46,125,50,0.3);
+  cursor: pointer; transition: all 0.2s;
+}
+.county-dot:hover { background: rgba(46,125,50,0.4); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #81C784; animation: pulse 2s infinite; flex-shrink: 0; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+.dot-gold { background: var(--gold); }
+.county-name { color: #81C784; font-size: 12px; font-weight: 500; flex: 1; }
+.county-count { color: rgba(129,199,132,0.6); font-size: 11px; }
+.map-info { }
+.map-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.map-stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 18px;
+}
+.map-stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--gold); }
+.map-stat-label { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 4px; }
+
+/* ── AI SECTION ── */
+.ai-section {
+  background: linear-gradient(135deg, #1a4e1f 0%, #2E7D32 100%);
+  padding: 72px 0;
+}
+.ai-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.ai-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: center; }
+.ai-capabilities { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.ai-cap {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px;
+}
+.ai-cap-icon { font-size: 20px; }
+.ai-cap-text { color: rgba(255,255,255,0.9); font-size: 13px; }
+.ai-chat-widget {
+  background: white; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.3);
+}
+.chat-header {
+  background: var(--deep-green); padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.chat-avatar { width: 38px; height: 38px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.chat-name { color: white; font-weight: 700; font-size: 15px; }
+.chat-status { color: var(--light-green); font-size: 11px; }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #f8fdf8; }
+.chat-suggestion {
+  background: white; border: 1.5px solid #c8e6c9;
+  color: var(--deep-green); padding: 5px 10px; border-radius: 100px;
+  font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  font-family: 'Outfit', sans-serif;
+}
+.chat-suggestion:hover { background: #f0f7f0; }
+.chat-messages {
+  height: 300px; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #f8fdf8;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-track { background: transparent; }
+.chat-messages::-webkit-scrollbar-thumb { background: #c8e6c9; border-radius: 4px; }
+.msg { max-width: 82%; }
+.msg-ai { align-self: flex-start; }
+.msg-user { align-self: flex-end; }
+.msg-bubble { padding: 10px 14px; border-radius: 18px; font-size: 13px; line-height: 1.5; }
+.msg-ai .msg-bubble {
+  background: white; color: var(--dark);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.msg-user .msg-bubble {
+  background: var(--deep-green); color: white;
+  border-bottom-right-radius: 4px;
+}
+.msg-sender { font-size: 10px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+.msg-user .msg-sender { text-align: right; }
+.chat-typing { display: flex; gap: 4px; padding: 10px 14px; }
+.typing-dot { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; animation: typingBounce 1s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.1s; }
+.typing-dot:nth-child(3) { animation-delay: 0.2s; }
+@keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+.chat-input-row {
+  display: flex; gap: 8px; padding: 14px;
+  border-top: 1px solid var(--border); background: white;
+}
+.chat-input {
+  flex: 1; padding: 10px 14px; border-radius: 12px;
+  border: 1.5px solid var(--border); font-size: 13px;
+  font-family: 'Outfit', sans-serif; outline: none;
+}
+.chat-input:focus { border-color: var(--deep-green); }
+.chat-send {
+  background: var(--deep-green); color: white;
+  padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer;
+  font-weight: 700; font-size: 13px; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.chat-send:hover { background: #1b5e20; }
+.chat-send:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── FILTER/SEARCH BAR ── */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.filter-btn {
+  padding: 7px 16px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 2px solid var(--border); background: white; color: var(--muted);
+  transition: all 0.2s; font-family: 'Outfit', sans-serif;
+}
+.filter-btn.active { border-color: var(--deep-green); background: var(--deep-green); color: white; }
+.filter-btn:hover:not(.active) { border-color: var(--light-green); color: var(--deep-green); }
+.search-bar { width: 100%; display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 180px; padding: 12px 18px; border-radius: 12px;
+  border: 2px solid var(--border); font-size: 14px; font-family: 'Outfit', sans-serif;
+  outline: none; transition: all 0.2s;
+}
+.search-input:focus { border-color: var(--deep-green); }
+.search-select {
+  padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--border); font-size: 13px; font-family: 'Outfit', sans-serif;
+  outline: none; background: white;
+}
+.search-btn {
+  background: var(--deep-green); color: white;
+  padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  border: none; cursor: pointer; font-family: 'Outfit', sans-serif; white-space: nowrap;
+}
+
+/* ── FOOTER ── */
+.footer { background: #0d1a0e; padding: 60px 0 30px; }
+.footer-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+.footer-brand .nav-logo-text { color: var(--light-green); font-size: 20px; }
+.footer-brand p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.7; margin-top: 10px; max-width: 240px; }
+.footer-powered { margin-top: 18px; color: rgba(255,255,255,0.4); font-size: 12px; }
+.footer-powered a { color: var(--gold); font-weight: 600; text-decoration: none; }
+.footer-col h4 { color: white; font-size: 13px; font-weight: 700; margin-bottom: 14px; font-family: 'Outfit', sans-serif; }
+.footer-link { display: block; color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 8px; cursor: pointer; transition: color 0.2s; }
+.footer-link:hover { color: var(--light-green); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { color: rgba(255,255,255,0.4); font-size: 12px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 16px; z-index: 9999;
+  background: var(--deep-green); color: white; padding: 12px 20px;
+  border-radius: 12px; font-weight: 600; font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  animation: slideInToast 0.3s ease; max-width: calc(100vw - 32px);
+}
+@keyframes slideInToast { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── DASHBOARD PREVIEW ── */
+.dashboard-preview {
+  background: white; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--border); box-shadow: 0 20px 80px rgba(0,0,0,0.1);
+}
+.dash-header { background: var(--deep-green); padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+.dash-title { color: white; font-size: 17px; font-weight: 700; font-family: 'Outfit', sans-serif; }
+.dash-body { padding: 20px; }
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.dash-stat {
+  background: #f8fdf8; border-radius: 14px; padding: 16px;
+  border: 1px solid #e8f5e9; text-align: center;
+}
+.dash-stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; color: var(--deep-green); }
+.dash-stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ── AI FEATURE CARDS ── */
+.ai-feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+.ai-feature-card {
+  background: rgba(255,255,255,0.08); border-radius: 16px; padding: 18px;
+  text-align: center; border: 1px solid rgba(255,255,255,0.1);
+}
+.ai-feature-icon { font-size: 28px; margin-bottom: 8px; }
+.ai-feature-title { color: white; font-weight: 700; font-size: 13px; }
+.ai-feature-desc { color: rgba(255,255,255,0.5); font-size: 11px; margin-top: 4px; line-height: 1.5; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: linear-gradient(135deg, #1a4e1f, #2E7D32);
+  padding: 48px 20px 40px; text-align: center;
+}
+.page-header h1 { color: white; font-size: clamp(28px,4vw,44px); margin-bottom: 12px; }
+.page-header p { color: rgba(255,255,255,0.75); font-size: 15px; max-width: 560px; margin: 0 auto; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .ai-layout { grid-template-columns: 1fr; }
+  .map-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .premium-plans { grid-template-columns: 1fr; gap: 36px; }
+  .plan-card.featured { transform: scale(1); }
+  .dash-stats { grid-template-columns: 1fr 1fr; }
+  .ai-feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .expert-card { flex-direction: column; gap: 12px; }
+  .dash-stats { grid-template-columns: 1fr 1fr; }
+  .ai-feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .map-stats { grid-template-columns: 1fr 1fr; }
+  .nav-logo-text { font-size: 15px; }
+  .search-bar { flex-direction: column; }
+  .search-input, .search-select, .search-btn { width: 100%; }
+  .plan-card.featured { transform: none; }
+  .blog-meta { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 400px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 8px; }
+  .hero-stat-num { font-size: 22px; }
+}
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast" style="display:none;"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="nav('home')">
+    <div class="nav-logo-icon">🌾</div>
+    <span class="nav-logo-text">Ukulima Network</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home" onclick="nav('home')">Home</button>
+    <button class="nav-link" data-page="marketplace" onclick="nav('marketplace')">Marketplace</button>
+    <button class="nav-link" data-page="farmers" onclick="nav('farmers')">Farmers</button>
+    <button class="nav-link" data-page="vets" onclick="nav('vets')">Vets & Experts</button>
+    <button class="nav-link" data-page="ai" onclick="nav('ai')">Ukulima AI</button>
+    <button class="nav-link" data-page="blog" onclick="nav('blog')">Knowledge Hub</button>
+  </div>
+  <button class="nav-cta" onclick="nav('marketplace')">Join Free →</button>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-nav-link active" data-page="home" onclick="nav('home');toggleMenu()">🏠 Home</button>
+  <button class="mobile-nav-link" data-page="marketplace" onclick="nav('marketplace');toggleMenu()">🛒 Marketplace</button>
+  <button class="mobile-nav-link" data-page="farmers" onclick="nav('farmers');toggleMenu()">👨🏾‍🌾 Farmers</button>
+  <button class="mobile-nav-link" data-page="vets" onclick="nav('vets');toggleMenu()">🩺 Vets & Experts</button>
+  <button class="mobile-nav-link" data-page="ai" onclick="nav('ai');toggleMenu()">🤖 Ukulima AI</button>
+  <button class="mobile-nav-link" data-page="blog" onclick="nav('blog');toggleMenu()">📚 Knowledge Hub</button>
+</div>
+
+<!-- ══════════════════════ HOME PAGE ══════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">🇰🇪 Kenya's #1 AgriTech Platform</div>
+        <h1 class="hero-title">The Digital Home of <span>African Agriculture</span></h1>
+        <p class="hero-sub">Connect with buyers, find expert vets & agronomists, sell your produce, and grow your farm business — all in one powerful platform.</p>
+        <p class="hero-swahili">✨ Karibu Ukulima Network — Unganika. Biashara. Kukua.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="nav('marketplace')">🛒 Explore Marketplace</button>
+          <button class="btn-outline" onclick="nav('farmers')">👨🏾‍🌾 Join as Farmer</button>
+          <button class="btn-outline" onclick="nav('vets')">⭐ Find Services</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">12,400+</div><div class="hero-stat-label">Farmers Onboarded</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">54,000+</div><div class="hero-stat-label">Products Listed</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">KES 2.8B</div><div class="hero-stat-label">Transactions Made</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card"><div class="hero-card-icon">🐔</div><div class="hero-card-title">Poultry Farms</div><div class="hero-card-sub">1,240 active listings</div></div>
+        <div class="hero-card"><div class="hero-card-icon">🌽</div><div class="hero-card-title">Crop Markets</div><div class="hero-card-sub">Real-time prices</div></div>
+        <div class="hero-card"><div class="hero-card-icon">👩🏾‍⚕️</div><div class="hero-card-title">Vet Services</div><div class="hero-card-sub">Book in 2 minutes</div></div>
+        <div class="hero-card"><div class="hero-card-icon">🤖</div><div class="hero-card-title">Ukulima AI</div><div class="hero-card-sub">24/7 smart advice</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">MARKETPLACE</div>
+      <h2 class="section-title">Trending Farm Products</h2>
+      <p class="section-sub">Fresh, verified listings from farmers across all 47 counties of Kenya</p>
+    </div>
+    <div class="grid-4" id="home-products"></div>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="btn-primary" onclick="nav('marketplace')">View All Products →</button>
+    </div>
+  </div>
+
+  <!-- FEATURED FARMERS -->
+  <div style="background:#f0f7f0;padding:72px 0;">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div class="section-header">
+        <div class="section-eyebrow">FARMER NETWORK</div>
+        <h2 class="section-title">Featured Farms</h2>
+        <p class="section-sub">Kenya's most trusted and active farm profiles — verified, reviewed, and ready to trade</p>
+      </div>
+      <div class="grid-3" id="home-farmers"></div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn-primary" onclick="nav('farmers')">Explore All Farms →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREMIUM PLANS -->
+  <div class="premium-section">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div class="section-header">
+        <div class="section-eyebrow">MONETIZATION</div>
+        <h2 class="section-title">Upgrade Your Farm. Reach More Buyers.</h2>
+        <p class="section-sub">Get a custom farm website, featured placement, and premium visibility across Kenya's largest agri-platform</p>
+      </div>
+      <div class="premium-plans">
+        <div class="plan-card">
+          <div class="plan-icon">🥉</div>
+          <div class="plan-name">Basic Farm</div>
+          <div class="plan-price">Free <span class="plan-price-sub">/ month</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Farm profile page</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Up to 5 listings</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>WhatsApp contact button</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Basic analytics</li>
+          </ul>
+          <button class="btn-plan btn-plan-ghost" onclick="showToast('Creating your free farm account!')">Get Started Free</button>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge">⭐ MOST POPULAR</div>
+          <div class="plan-icon">🥇</div>
+          <div class="plan-name">Premium Farm</div>
+          <div class="plan-price">KES 4,999 <span class="plan-price-sub">/ month</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Custom farm website (by Quatro)</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Featured on homepage</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Top search ranking</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Premium gold badge</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Unlimited listings</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Priority buyer introductions</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Advanced analytics dashboard</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Dedicated account manager</li>
+          </ul>
+          <button class="btn-plan btn-plan-gold" onclick="showToast('Upgrading to Premium! Our team will contact you shortly.')">👉 Upgrade to Premium</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-icon">🥈</div>
+          <div class="plan-name">Verified Farm</div>
+          <div class="plan-price">KES 1,499 <span class="plan-price-sub">/ month</span></div>
+          <ul class="plan-features">
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Verified blue badge</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Up to 20 listings</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Boosted search position</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Review & rating system</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>WhatsApp + call button</li>
+            <li class="plan-feature"><span class="plan-feature-check">✓</span>Monthly analytics report</li>
+          </ul>
+          <button class="btn-plan btn-plan-primary" onclick="showToast('Getting verified! Check your email for next steps.')">Get Verified</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP SECTION -->
+  <div class="map-section">
+    <div class="map-container">
+      <div class="map-layout">
+        <div class="map-viz">
+          <div class="county-dots">
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot dot-gold"></div><span class="county-name">📍 Nairobi</span><span class="county-count">1,240 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot dot-gold"></div><span class="county-name">📍 Kiambu</span><span class="county-count">890 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot dot-gold"></div><span class="county-name">📍 Nakuru</span><span class="county-count">720 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot"></div><span class="county-name">📍 Mombasa</span><span class="county-count">560 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot"></div><span class="county-name">📍 Kisumu</span><span class="county-count">480 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot"></div><span class="county-name">📍 Machakos</span><span class="county-count">390 farms</span></div>
+            <div class="county-dot" onclick="nav('farmers')"><div class="dot"></div><span class="county-name">📍 Siaya</span><span class="county-count">310 farms</span></div>
+          </div>
+        </div>
+        <div class="map-info">
+          <div class="section-eyebrow" style="color:#81C784;">FARM DISCOVERY MAP</div>
+          <h2 class="section-title" style="color:white;text-align:left;">Farms Across All 47 Kenya Counties</h2>
+          <p style="color:rgba(255,255,255,0.6);font-size:15px;line-height:1.7;margin-top:14px;">Discover farms near you, filter by product type or county, and connect directly with farmers across Kenya. Our interactive map makes finding fresh, local produce effortless.</p>
+          <div class="map-stats">
+            <div class="map-stat"><div class="map-stat-num">47</div><div class="map-stat-label">Counties Covered</div></div>
+            <div class="map-stat"><div class="map-stat-num">12,400+</div><div class="map-stat-label">Active Farms</div></div>
+            <div class="map-stat"><div class="map-stat-num">3.2M</div><div class="map-stat-label">Products Delivered</div></div>
+            <div class="map-stat"><div class="map-stat-num">98%</div><div class="map-stat-label">Verified Listings</div></div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px;" onclick="nav('farmers')">Explore Farms Near Me →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI TEASER -->
+  <div class="ai-section">
+    <div class="ai-container">
+      <div class="ai-layout">
+        <div>
+          <div class="section-eyebrow" style="color:var(--gold);">AI ASSISTANT</div>
+          <h2 class="section-title" style="color:white;text-align:left;font-size:clamp(28px,4vw,44px);">Meet Ukulima AI — Your Smart Farm Advisor</h2>
+          <p style="color:rgba(255,255,255,0.7);font-size:15px;line-height:1.7;margin-top:12px;max-width:440px;">Get expert farming advice 24/7. From crop disease diagnosis to livestock care, market price insights and feed schedules — powered by advanced AI trained on Kenyan agriculture.</p>
+          <div class="ai-capabilities">
+            <div class="ai-cap"><span class="ai-cap-icon">🌿</span><span class="ai-cap-text">Diagnose crop diseases from symptoms</span></div>
+            <div class="ai-cap"><span class="ai-cap-icon">💊</span><span class="ai-cap-text">Recommend fertilizers & pesticides</span></div>
+            <div class="ai-cap"><span class="ai-cap-icon">🐄</span><span class="ai-cap-text">Livestock health & vaccination guides</span></div>
+            <div class="ai-cap"><span class="ai-cap-icon">📈</span><span class="ai-cap-text">Real-time market price insights</span></div>
+            <div class="ai-cap"><span class="ai-cap-icon">🌦️</span><span class="ai-cap-text">Weather-based farming recommendations</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px;" onclick="nav('ai')">Chat with Ukulima AI →</button>
+        </div>
+        <div id="home-ai-chat"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG PREVIEW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">KNOWLEDGE HUB</div>
+      <h2 class="section-title">Latest from the Farm</h2>
+      <p class="section-sub">Disease alerts, farming tips, market trends, and success stories from Kenya's farming community</p>
+    </div>
+    <div class="grid-4" id="home-blog"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="cursor:default;">
+            <div class="nav-logo-icon">🌾</div>
+            <span class="nav-logo-text">Ukulima Network</span>
+          </div>
+          <p>The digital home of African agriculture. Connecting farmers, buyers, experts, and technology across Kenya and beyond.</p>
+          <div class="footer-powered">Powered by <a href="https://quatroai.netlify.app/" target="_blank" rel="noreferrer">Quatro</a> · Built with ❤️ for Kenya</div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <span class="footer-link" onclick="nav('marketplace')">Marketplace</span>
+          <span class="footer-link" onclick="nav('farmers')">Farmer Network</span>
+          <span class="footer-link" onclick="nav('vets')">Vets & Experts</span>
+          <span class="footer-link" onclick="nav('ai')">Ukulima AI</span>
+          <span class="footer-link" onclick="nav('blog')">Knowledge Hub</span>
+        </div>
+        <div class="footer-col">
+          <h4>For Farmers</h4>
+          <span class="footer-link" onclick="showToast('Register Farm — coming soon!')">Register Farm</span>
+          <span class="footer-link" onclick="showToast('List Products — coming soon!')">List Products</span>
+          <span class="footer-link" onclick="showToast('Upgrade Plan — coming soon!')">Upgrade Plan</span>
+          <span class="footer-link" onclick="showToast('Farm Dashboard — coming soon!')">Farm Dashboard</span>
+          <span class="footer-link" onclick="showToast('Get Verified — coming soon!')">Get Verified</span>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <span class="footer-link" onclick="showToast('About Us — opening...')">About Us</span>
+          <span class="footer-link" onclick="showToast('Contact — opening...')">Contact</span>
+          <span class="footer-link" onclick="showToast('Privacy Policy — opening...')">Privacy Policy</span>
+          <span class="footer-link" onclick="showToast('Terms of Service — opening...')">Terms of Service</span>
+          <span class="footer-link" onclick="showToast('Sarana Logistics — opening...')">Sarana Logistics</span>
+          <div style="margin-top:14px;display:flex;gap:10px;">
+            <span style="font-size:18px;cursor:pointer;" onclick="showToast('Social media opening...')">🐦</span>
+            <span style="font-size:18px;cursor:pointer;" onclick="showToast('Social media opening...')">📘</span>
+            <span style="font-size:18px;cursor:pointer;" onclick="showToast('Social media opening...')">📷</span>
+            <span style="font-size:18px;cursor:pointer;" onclick="showToast('Social media opening...')">▶️</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Ukulima Network. All rights reserved. 🇰🇪 Made in Kenya.</div>
+        <div style="color:rgba(255,255,255,0.4);font-size:12px;">Karibu · Welcome · Murakaza</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════ MARKETPLACE PAGE ══════════════════════ -->
+<div id="page-marketplace" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">MARKETPLACE</div>
+      <h2 class="section-title">Farm Products Marketplace</h2>
+      <p class="section-sub">Buy directly from verified Kenyan farmers. All prices in KES. Delivery available through Sarana Logistics.</p>
+    </div>
+    <div class="search-bar">
+      <input class="search-input" placeholder="Search for products, farms, or counties..." />
+      <select class="search-select">
+        <option>All Counties</option>
+        <option>Nairobi</option><option>Kiambu</option><option>Nakuru</option>
+        <option>Mombasa</option><option>Kisumu</option><option>Machakos</option>
+        <option>Siaya</option><option>Eldoret</option><option>Nyeri</option><option>Kakamega</option>
+      </select>
+      <button class="search-btn">🔍 Search</button>
+    </div>
+    <div class="filter-bar" id="mkt-filter-bar"></div>
+    <div class="grid-4" id="mkt-products"></div>
+    <div style="margin-top:36px;padding:22px;background:#f0f7f0;border-radius:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="font-weight:700;font-size:15px;">🚚 Delivery via Sarana Logistics & Storage (SLS)</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:4px;">Same-day delivery, cold storage, and pan-Kenya transport solutions available</div>
+      </div>
+      <button class="btn-sm btn-green" onclick="showToast('Contacting Sarana Logistics...')">Request Delivery</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ FARMERS PAGE ══════════════════════ -->
+<div id="page-farmers" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">FARMER NETWORK</div>
+      <h2 class="section-title">Kenya's Farmer Network</h2>
+      <p class="section-sub">The LinkedIn of Kenyan agriculture. Connect, trade, and grow with verified farms across all counties.</p>
+    </div>
+    <div class="search-bar">
+      <input class="search-input" placeholder="Search farms by name, product, or county..." />
+      <select class="search-select">
+        <option>All Types</option>
+        <option>Poultry</option><option>Dairy</option><option>Crops</option>
+        <option>Horticulture</option><option>Aquaculture</option>
+      </select>
+      <button class="search-btn">🔍 Find Farms</button>
+    </div>
+    <div class="grid-3" id="farmers-grid"></div>
+    <div style="margin-top:44px;padding:32px;background:linear-gradient(135deg,#2E7D32,#1b5e20);border-radius:24px;text-align:center;">
+      <div style="font-size:32px;margin-bottom:14px;">🌾</div>
+      <h3 style="color:white;font-size:26px;margin-bottom:10px;">Are You a Farmer? List Your Farm Free</h3>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:22px;font-size:15px;">Join 12,400+ farmers already on Ukulima Network. Create your farm profile in under 5 minutes.</p>
+      <button class="btn-primary" onclick="showToast('Registration form opening! Welcome to Ukulima Network.')">👨🏾‍🌾 Register Your Farm →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VETS PAGE ══════════════════════ -->
+<div id="page-vets" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">SERVICES MARKETPLACE</div>
+      <h2 class="section-title">Vets & Agricultural Experts</h2>
+      <p class="section-sub">Book certified veterinarians, agronomists, and farm consultants across Kenya. Online and on-site consultations available.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active">All Experts</button>
+      <button class="filter-btn">Veterinarians</button>
+      <button class="filter-btn">Agronomists</button>
+      <button class="filter-btn">Consultants</button>
+      <button class="filter-btn">Nutritionists</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;" id="experts-grid"></div>
+    <div style="margin-top:44px;background:#fff8e1;border-radius:20px;padding:28px;border:2px solid var(--gold);">
+      <h3 style="font-size:20px;margin-bottom:8px;">Are You a Vet or Agronomist?</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Join our expert network and connect with 12,400+ farmers who need your services. Set your own hours and fees.</p>
+      <button class="btn-primary" onclick="showToast('Expert registration opening! Join our network today.')">Join as Expert →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ AI PAGE ══════════════════════ -->
+<div id="page-ai" class="page">
+  <div class="ai-section" style="min-height:100vh;">
+    <div class="ai-container">
+      <div class="section-header" style="margin-bottom:36px;">
+        <div class="section-eyebrow" style="color:var(--gold);">AI FARM ADVISOR</div>
+        <h2 style="font-size:clamp(28px,4vw,44px);color:white;">Ukulima AI — Your 24/7 Smart Advisor</h2>
+        <p style="color:rgba(255,255,255,0.7);font-size:15px;margin-top:10px;">Ask anything about Kenyan farming — crop diseases, livestock care, soil management, market prices, and more.</p>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <div id="ai-page-chat"></div>
+      </div>
+      <div class="ai-feature-grid" style="max-width:800px;margin:32px auto 0;">
+        <div class="ai-feature-card"><div class="ai-feature-icon">🌿</div><div class="ai-feature-title">Crop Expert</div><div class="ai-feature-desc">Disease diagnosis, fertilizer advice, pest control</div></div>
+        <div class="ai-feature-card"><div class="ai-feature-icon">🐄</div><div class="ai-feature-title">Livestock Pro</div><div class="ai-feature-desc">Vaccinations, feeding, health management</div></div>
+        <div class="ai-feature-card"><div class="ai-feature-icon">📊</div><div class="ai-feature-title">Market Intel</div><div class="ai-feature-desc">Live prices, demand trends, best sell times</div></div>
+        <div class="ai-feature-card"><div class="ai-feature-icon">🌦️</div><div class="ai-feature-title">Weather Smart</div><div class="ai-feature-desc">Planting schedules, irrigation, climate tips</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ BLOG PAGE ══════════════════════ -->
+<div id="page-blog" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">KNOWLEDGE HUB</div>
+      <h2 class="section-title">Farming Knowledge Hub</h2>
+      <p class="section-sub">Expert guides, market intelligence, disease alerts, and success stories from Kenya's farming community</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Farming Tips</button>
+      <button class="filter-btn">Market Trends</button>
+      <button class="filter-btn">Disease Alert</button>
+      <button class="filter-btn">Success Stories</button>
+    </div>
+    <div class="grid-4" id="blog-grid"></div>
+    <div style="margin-top:44px;background:#f0f7f0;border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h3 style="font-size:20px;margin-bottom:8px;">Are You an Agricultural Expert?</h3>
+        <p style="color:var(--muted);font-size:14px;">Share your knowledge with Kenya's farming community. Publish articles, guides, and insights.</p>
+      </div>
+      <button class="btn-primary" onclick="showToast('Expert writer application opening!')">✍🏾 Become a Contributor</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+const farmers = [
+  { id:1, name:"James Mutua", farm:"Green Valley Farm", county:"Machakos", type:"Poultry & Crops", products:["Kienyeji Chicken","Maize","Beans"], rating:4.8, reviews:34, tier:"premium", image:"🌾", whatsapp:"+254712345678", verified:true },
+  { id:2, name:"Grace Wanjiku", farm:"Wanjiku Dairy", county:"Kiambu", type:"Dairy & Livestock", products:["Fresh Milk","Yoghurt","Goats"], rating:4.9, reviews:67, tier:"verified", image:"🐄", whatsapp:"+254723456789", verified:true },
+  { id:3, name:"Peter Ochieng", farm:"Lakeview Aquafarm", county:"Kisumu", type:"Fish Farming", products:["Tilapia","Catfish","Carp"], rating:4.7, reviews:28, tier:"basic", image:"🐟", whatsapp:"+254734567890", verified:false },
+  { id:4, name:"Amina Hassan", farm:"Hassan Organics", county:"Mombasa", type:"Organic Produce", products:["Tomatoes","Sukuma Wiki","Capsicum"], rating:5.0, reviews:89, tier:"premium", image:"🥬", whatsapp:"+254745678901", verified:true },
+  { id:5, name:"Samuel Kipkorir", farm:"Rift Valley Ranch", county:"Nakuru", type:"Livestock", products:["Beef Cattle","Sheep","Hay"], rating:4.6, reviews:41, tier:"verified", image:"🐑", whatsapp:"+254756789012", verified:true },
+  { id:6, name:"Faith Achieng", farm:"Siaya Green House", county:"Siaya", type:"Horticulture", products:["Strawberries","Capsicum","Lettuce"], rating:4.8, reviews:52, tier:"premium", image:"🍓", whatsapp:"+254767890123", verified:true },
+];
+
+const products = [
+  { id:1, name:"Free Range Kienyeji Chicken", price:650, category:"Poultry", farmer:"Green Valley Farm", county:"Machakos", stock:45, unit:"per bird", image:"🐔", rating:4.8 },
+  { id:2, name:"Fresh Organic Milk", price:60, category:"Livestock", farmer:"Wanjiku Dairy", county:"Kiambu", stock:200, unit:"per litre", image:"🥛", rating:4.9 },
+  { id:3, name:"Grade A Tilapia (Fresh)", price:350, category:"Farm Produce", farmer:"Lakeview Aquafarm", county:"Kisumu", stock:80, unit:"per kg", image:"🐠", rating:4.7 },
+  { id:4, name:"Organic Tomatoes (Crate)", price:1200, category:"Crops", farmer:"Hassan Organics", county:"Mombasa", stock:30, unit:"per crate", image:"🍅", rating:4.9 },
+  { id:5, name:"Premium Beef Cattle", price:45000, category:"Livestock", farmer:"Rift Valley Ranch", county:"Nakuru", stock:8, unit:"per head", image:"🐂", rating:4.6 },
+  { id:6, name:"Fresh Strawberries (Punnet)", price:180, category:"Crops", farmer:"Siaya Green House", county:"Siaya", stock:60, unit:"per punnet", image:"🍓", rating:4.8 },
+  { id:7, name:"NPK Fertilizer (50kg)", price:3200, category:"Farm Inputs", farmer:"AgroSupply Kenya", county:"Nairobi", stock:120, unit:"per bag", image:"🌿", rating:4.5 },
+  { id:8, name:"Day-Old Chicks (Batch)", price:800, category:"Poultry", farmer:"Premier Hatcheries", county:"Kiambu", stock:25, unit:"per 10 chicks", image:"🐣", rating:4.7 },
+];
+
+const experts = [
+  { id:1, name:"Dr. Sarah Njoroge", specialty:"Veterinary Medicine", area:"Livestock & Poultry", county:"Nairobi", fee:2500, available:true, image:"👩🏾‍⚕️", rating:4.9, reviews:127, emergency:true },
+  { id:2, name:"Dr. Michael Otieno", specialty:"Agronomist", area:"Crop Science & Soil Health", county:"Nakuru", fee:2000, available:true, image:"👨🏾‍🔬", rating:4.8, reviews:84, emergency:false },
+  { id:3, name:"Dr. Fatuma Ali", specialty:"Animal Nutritionist", area:"Dairy & Livestock Nutrition", county:"Mombasa", fee:1800, available:false, image:"👩🏾‍🔬", rating:4.7, reviews:56, emergency:false },
+  { id:4, name:"Joseph Kamau", specialty:"Farm Consultant", area:"Business & Farm Management", county:"Kiambu", fee:3000, available:true, image:"👨🏾‍💼", rating:4.9, reviews:203, emergency:false },
+];
+
+const blogPosts = [
+  { id:1, title:"How to Manage Newcastle Disease in Poultry", category:"Disease Alert", author:"Dr. Sarah Njoroge", date:"Apr 28, 2026", readTime:"5 min", emoji:"🚨", excerpt:"Newcastle disease is spreading in Central Kenya. Here's what every poultry farmer must know now." },
+  { id:2, title:"Maximizing Yield: The Smart Farmer's Guide to Soil Testing", category:"Farming Tips", author:"Dr. Michael Otieno", date:"Apr 25, 2026", readTime:"8 min", emoji:"🌱", excerpt:"Soil testing can increase your yield by up to 40%. Here's the complete step-by-step guide." },
+  { id:3, title:"Maize Prices Surge 30% — What Farmers Should Do Now", category:"Market Trends", author:"Ukulima Editorial", date:"Apr 22, 2026", readTime:"4 min", emoji:"📈", excerpt:"Maize prices hit KES 4,800/90kg bag. We break down what's driving this and how to capitalize." },
+  { id:4, title:"From 2 Cows to 50: Grace Wanjiku's Dairy Success Story", category:"Success Stories", author:"Ukulima Team", date:"Apr 18, 2026", readTime:"6 min", emoji:"⭐", excerpt:"How one farmer from Kiambu built a KES 200,000/month dairy business with the right tools." },
+];
+
+/* ── HELPERS ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✓ ' + msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3000);
+}
+
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === page);
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === page);
+  });
+  window.scrollTo(0, 0);
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ── RENDER FUNCTIONS ── */
+function farmerCardHTML(f, showSave) {
+  const tierLabel = f.tier === 'premium' ? '🥇 PREMIUM' : f.tier === 'verified' ? '🥈 VERIFIED' : '🥉 BASIC';
+  const saveBtn = showSave ? `<button class="btn-sm btn-ghost" onclick="showToast('${f.farm} saved!')">♡ Save</button>` : '';
+  return `
+    <div class="farmer-card">
+      <div class="farmer-card-header">
+        <span class="farmer-tier-badge tier-${f.tier}">${tierLabel}</span>
+        <div class="farmer-avatar">${f.image}</div>
+        <div class="farmer-name">${f.name}</div>
+        <div class="farmer-farm">${f.farm}</div>
+      </div>
+      <div class="farmer-card-body">
+        <div class="farmer-location">📍 ${f.county} · ${f.type}</div>
+        <div class="farmer-products">${f.products.map(p => `<span class="product-tag">${p}</span>`).join('')}</div>
+        <div class="farmer-meta">
+          <div class="farmer-rating">⭐ ${f.rating} <span style="color:var(--muted);font-weight:400;font-size:11px;">(${f.reviews} reviews)</span></div>
+          ${f.verified ? '<span style="color:var(--deep-green);font-size:12px;">✓ Verified</span>' : ''}
+        </div>
+        <div class="farmer-actions">
+          <button class="btn-sm btn-green" onclick="showToast('Viewing ${f.farm} profile!')">Visit Farm</button>
+          <button class="btn-sm btn-wa" onclick="showToast('Opening WhatsApp to ${f.name}...')">📱 WhatsApp</button>
+          ${saveBtn}
+        </div>
+      </div>
+    </div>`;
+}
+
+function productCardHTML(p, full) {
+  const waBtn = full ? `<button style="width:100%;margin-top:7px;padding:8px;border-radius:8px;background:#e8f5e9;color:var(--deep-green);border:none;cursor:pointer;font-weight:600;font-size:12px;font-family:'Outfit',sans-serif;" onclick="showToast('WhatsApp order opened!')">📱 Order via WhatsApp</button>` : '';
+  const negotiateLabel = full ? '💬 Negotiate' : '💬 WA';
+  const negotiateAction = full ? `showToast('Opening price negotiation chat...')` : `showToast('WhatsApp opened!')`;
+  return `
+    <div class="product-card">
+      <div class="product-image">${p.image}<div class="product-category">${p.category}</div></div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-farmer">📍 ${p.farmer} · ${p.county}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <div class="product-price">KES ${p.price.toLocaleString()} <span class="product-unit">/ ${p.unit}</span></div>
+          <div class="product-stock">🔥 ${p.stock} left</div>
+        </div>
+        ${full ? `<div style="display:flex;align-items:center;gap:6px;margin-top:5px;"><span style="color:var(--gold);font-size:12px;">⭐ ${p.rating}</span><span style="color:var(--muted);font-size:11px;">Verified Seller</span></div>` : ''}
+        <div class="product-actions">
+          <button class="btn-buy" onclick="showToast('${p.name} added to cart!')">🛒 Buy Now</button>
+          <button class="btn-negotiate" onclick="${negotiateAction}">${negotiateLabel}</button>
+        </div>
+        ${waBtn}
+      </div>
+    </div>`;
+}
+
+function blogCardHTML(post, clickPage) {
+  const onclick = clickPage ? `nav('blog')` : `showToast('Opening: \\"${post.title}\\"')`;
+  return `
+    <div class="blog-card" onclick="${onclick}">
+      <div class="blog-card-top">${post.emoji}</div>
+      <div style="padding:16px 20px;flex:1;">
+        <span class="blog-category">${post.category}</span>
+        <div class="blog-title">${post.title}</div>
+        <div class="blog-excerpt">${post.excerpt}</div>
+      </div>
+      <div class="blog-meta">
+        <div>
+          <div class="blog-author">${post.author}</div>
+          <div class="blog-date">${post.date} · ${post.readTime} read</div>
+        </div>
+        <button class="btn-sm btn-green">Read →</button>
+      </div>
+    </div>`;
+}
+
+/* ── INIT PAGE CONTENT ── */
+// Home products
+document.getElementById('home-products').innerHTML = products.slice(0,4).map(p => productCardHTML(p, false)).join('');
+// Home farmers
+document.getElementById('home-farmers').innerHTML = farmers.slice(0,3).map(f => farmerCardHTML(f, false)).join('');
+// Home blog
+document.getElementById('home-blog').innerHTML = blogPosts.map(post => blogCardHTML(post, true)).join('');
+
+// Marketplace
+let currentFilter = 'All';
+const categories = ['All','Poultry','Livestock','Crops','Farm Produce','Farm Inputs'];
+const filterBar = document.getElementById('mkt-filter-bar');
+categories.forEach(c => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (c === 'All' ? ' active' : '');
+  btn.textContent = c;
+  btn.onclick = () => {
+    currentFilter = c;
+    document.querySelectorAll('#mkt-filter-bar .filter-btn').forEach(b => b.classList.toggle('active', b.textContent === c));
+    const filtered = c === 'All' ? products : products.filter(p => p.category === c);
+    document.getElementById('mkt-products').innerHTML = filtered.map(p => productCardHTML(p, true)).join('');
+  };
+  filterBar.appendChild(btn);
+});
+document.getElementById('mkt-products').innerHTML = products.map(p => productCardHTML(p, true)).join('');
+
+// Farmers
+document.getElementById('farmers-grid').innerHTML = farmers.map(f => farmerCardHTML(f, true)).join('');
+
+// Experts
+document.getElementById('experts-grid').innerHTML = experts.map(e => `
+  <div class="expert-card">
+    <div class="expert-avatar">${e.image}</div>
+    <div class="expert-info">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div class="expert-name">${e.name}</div>
+          <div class="expert-specialty">${e.specialty}</div>
+          <div class="expert-area">${e.area}</div>
+        </div>
+        <span class="expert-available ${e.available ? 'available-yes' : 'available-no'}">${e.available ? '● Available Today' : '○ Unavailable'}</span>
+      </div>
+      <div class="expert-meta">
+        <span class="expert-location">📍 ${e.county}</span>
+        <span class="expert-fee">KES ${e.fee.toLocaleString()} / consultation</span>
+        <span style="color:var(--gold);font-size:13px;">⭐ ${e.rating} <span style="color:var(--muted);font-size:11px;">(${e.reviews} reviews)</span></span>
+      </div>
+      <div class="expert-actions">
+        <button class="btn-book" onclick="showToast('Booking consultation with ${e.name}...')">📅 Book Consultation</button>
+        ${e.emergency ? `<button class="btn-emergency" onclick="showToast('Emergency line connecting to ${e.name}...')">🚨 Emergency Call</button>` : ''}
+        <button class="btn-sm btn-ghost" onclick="showToast('Opening WhatsApp to ${e.name}...')">📱 WhatsApp</button>
+      </div>
+    </div>
+  </div>`).join('');
+
+// Blog
+document.getElementById('blog-grid').innerHTML = blogPosts.map(post => blogCardHTML(post, false)).join('');
+
+// Filter tab clicks (vets, blog)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const bar = this.closest('.filter-bar');
+    bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ── AI CHAT ── */
+const suggestions = [
+  "My maize leaves are turning yellow, what's wrong?",
+  "Best fertilizer for tomatoes in Kenya?",
+  "What vaccines does my chicken need?",
+  "Current market price for milk in Nairobi?",
+];
+
+const AI_SYSTEM = `You are Ukulima AI, an expert farming advisor for Kenyan farmers. You have deep knowledge of:
+- Kenyan agricultural conditions, counties, and climate zones
+- Crop farming (maize, beans, vegetables, horticulture)
+- Livestock (dairy cattle, beef, goats, sheep, poultry)
+- Fish farming (tilapia, catfish)
+- Soil health, fertilizers (local brands), and pest management
+- Kenyan market prices and agribusiness
+- Government agricultural programs (e.g., subsidized fertilizers)
+- Common diseases affecting Kenyan farms
+
+Always be practical, friendly, and specific to Kenya. Use Kenyan contexts (counties, KES pricing, local brands). Occasionally use a Swahili word or phrase naturally. Keep responses concise (3-5 sentences) and actionable. If you don't know current prices, give recent estimates and suggest checking local markets.`;
+
+function createChatWidget(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  let messages = [
+    { role: 'ai', text: 'Habari! Mimi ni Ukulima AI 🌱 — your smart farming advisor. Ask me anything about crops, livestock, soil, pests, or market prices. Niambie, how can I help you farm smarter today?' }
+  ];
+
+  container.innerHTML = `
+    <div class="ai-chat-widget">
+      <div class="chat-header">
+        <div class="chat-avatar">🌱</div>
+        <div>
+          <div class="chat-name">Ukulima AI</div>
+          <div class="chat-status">● Online — Smart Farming Advisor</div>
+        </div>
+      </div>
+      <div class="chat-suggestions">
+        ${suggestions.map((s,i) => `<button class="chat-suggestion" onclick="sendMsg('${containerId}','${s.replace(/'/g,"\\'")}')">` + s + `</button>`).join('')}
+      </div>
+      <div class="chat-messages" id="${containerId}-msgs"></div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="${containerId}-input" placeholder="Ask about crops, livestock, soil, prices..." onkeydown="if(event.key==='Enter')sendMsg('${containerId}')"/>
+        <button class="chat-send" id="${containerId}-send" onclick="sendMsg('${containerId}')">Send</button>
+      </div>
+    </div>`;
+
+  renderMessages(containerId, messages);
+  container._messages = messages;
+}
+
+function renderMessages(containerId, messages, loading) {
+  const el = document.getElementById(containerId + '-msgs');
+  if (!el) return;
+  el.innerHTML = messages.map(m => `
+    <div class="msg msg-${m.role}">
+      <div class="msg-sender">${m.role === 'ai' ? '🌱 Ukulima AI' : 'You'}</div>
+      <div class="msg-bubble">${m.text.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+  if (loading) {
+    el.innerHTML += `<div class="msg msg-ai">
+      <div class="msg-sender">🌱 Ukulima AI</div>
+      <div class="msg-bubble"><div class="chat-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+    </div>`;
+  }
+  el.scrollTop = el.scrollHeight;
+}
+
+async function sendMsg(containerId, text) {
+  const container = document.getElementById(containerId);
+  const input = document.getElementById(containerId + '-input');
+  const sendBtn = document.getElementById(containerId + '-send');
+  const userText = text || input.value.trim();
+  if (!userText) return;
+
+  if (input) input.value = '';
+  if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '...'; }
+
+  const messages = container._messages;
+  messages.push({ role: 'user', text: userText });
+  renderMessages(containerId, messages, true);
+
+  try {
+    const history = messages.map(m => ({
+      role: m.role === 'ai' ? 'assistant' : 'user',
+      content: m.text
+    }));
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: AI_SYSTEM,
+        messages: history
+      })
+    });
+    const data = await response.json();
+    const reply = data.content?.[0]?.text || 'Samahani, I could not get a response. Please try again.';
+    messages.push({ role: 'ai', text: reply });
+  } catch (e) {
+    messages.push({ role: 'ai', text: 'Samahani — I am having trouble connecting. Please check your internet and try again.' });
+  } finally {
+    renderMessages(containerId, messages, false);
+    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send'; }
+  }
+}
+
+// Create chat widgets
+createChatWidget('home-ai-chat');
+createChatWidget('ai-page-chat');
+</script>
+</body>
+</html>
